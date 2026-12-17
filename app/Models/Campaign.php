@@ -6,5 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Campaign extends Model
 {
-    //
+    protected $fillable = [
+        'name',
+        'description',
+        'start_date',
+        'end_date',
+        'objective_kg',
+        'image',
+        'published'
+    ];
+
 }
