@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class PickupPointController extends Controller
+class PersonController extends Controller
 {
+    //For User and Entity
+
     /**
      * Display a listing of the resource.
      */

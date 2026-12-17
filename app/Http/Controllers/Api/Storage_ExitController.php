@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class DonationLineController extends Controller
+class Storage_ExitController extends Controller
 {
+    //For Category, Product, Batch (per Entity), and BatchLine
+
     /**
      * Display a listing of the resource.
      */

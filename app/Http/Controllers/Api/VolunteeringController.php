@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class CampaignController extends Controller
+class VolunteeringController extends Controller
 {
+    //For Turn and Inscription
+
     /**
      * Display a listing of the resource.
      */
