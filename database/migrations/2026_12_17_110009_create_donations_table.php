@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -13,6 +12,12 @@ return new class extends Migration
     {
         Schema::create('donations', function (Blueprint $table) {
             $table->id();
+            $table->foreignId("entity_id")->constrained("entities")->cascadeOnDelete();
+            $table->foreignId("donator_id")->nullable(true)->constrained("donators")->cascadeOnDelete();
+            $table->foreignId("campaign_id")->nullable(true)->constrained("campaigns")->cascadeOnDelete();
+            //User who registers
+            $table->foreignId("user_id")->constrained("users")->cascadeOnDelete();
+            $table->date("donation_date");
             $table->timestamps();
         });
     }

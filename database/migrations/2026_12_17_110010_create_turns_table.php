@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -13,6 +12,12 @@ return new class extends Migration
     {
         Schema::create('turns', function (Blueprint $table) {
             $table->id();
+            $table->foreignId("pickupPoint_id")->nullable(true)->constrained("pickup_points")->cascadeOnDelete();
+            $table->date("turn_date");
+            $table->time("start_time");
+            $table->time("end_time");
+            $table->enum("task", ["almacen", "recogida", "reparto"]);
+            $table->unsignedInteger("places"); //Plazas
             $table->timestamps();
         });
     }

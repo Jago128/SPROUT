@@ -10,8 +10,12 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('campaigns', function (Blueprint $table) {
+        Schema::create('donation_lines', function (Blueprint $table) {
             $table->id();
+            $table->foreignId("donation_id")->constrained("donations")->cascadeOnDelete();
+            $table->foreignId("product_id")->constrained("products")->cascadeOnDelete();
+            $table->decimal("quantity", 8, 2);
+            $table->date("expiration_date")->nullable(true);
             $table->timestamps();
         });
     }
@@ -21,6 +25,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('batch_campaigns');
+        Schema::dropIfExists('donation_lines');
     }
 };
