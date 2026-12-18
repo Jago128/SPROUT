@@ -5,9 +5,12 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class PersonController extends Controller
+use App\Models\Turno;
+use App\Models\Inscripcion;
+
+class VoluntariadoController extends Controller
 {
-    //For User and Entity
+    //Para Turno y Inscripcion
 
     /**
      * Display a listing of the resource.

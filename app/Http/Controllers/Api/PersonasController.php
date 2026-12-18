@@ -5,9 +5,12 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
-class EntryController extends Controller
+use App\Models\Usuario;
+use App\Models\Entidad;
+
+class PersonasController extends Controller
 {
-    //For Donator, Campaign, PickupPoint, Donation, and DonationLine
+    //Para Usuario y Entidad
 
     /**
      * Display a listing of the resource.

@@ -4,10 +4,15 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Donador;
+use App\Models\Campania;
+use App\Models\Punto_recogida;
+use App\Models\Donacion;
+use App\Models\Linea_donacion;
 
-class Storage_ExitController extends Controller
+class EntradasController extends Controller
 {
-    //For Category, Product, Batch (per Entity), and BatchLine
+    //Para Donador, Campania, Punto_recogida, Donacion, y Linea_donacion
 
     /**
      * Display a listing of the resource.

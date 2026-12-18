@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+use App\Http\Controllers\Api\Almacen_SalidasController;
+use App\Http\Controllers\Api\EntradasController;
+use App\Http\Controllers\Api\PersonasController;
+use App\Http\Controllers\Api\VoluntariadoController;
