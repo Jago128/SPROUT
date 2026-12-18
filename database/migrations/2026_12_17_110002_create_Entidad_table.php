@@ -10,15 +10,15 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('entities', function (Blueprint $table) {
+        Schema::create('Entidad', function (Blueprint $table) {
             $table->id();
-            $table->string("name", 100);
+            $table->string("nombre", 100);
             $table->string("cif", 9)->unique(true);
-            $table->enum("type", ["parroquia", "asociacion", "servicios_sociales", "otra"]);
-            $table->string("address", 250);
-            $table->string("phone_num", 9);
-            $table->string("contact_person", 100);
-            $table->unsignedInteger("attended_families");
+            $table->enum("tipo", ["parroquia", "asociacion", "servicios_sociales", "otra"]);
+            $table->string("direccion", 250);
+            $table->string("telefono", 9);
+            $table->string("persona_contacto", 100);
+            $table->unsignedInteger("familias_atendidas");
             $table->timestamps();
         });
     }
@@ -28,6 +28,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('entities');
+        Schema::dropIfExists('Entidad');
     }
 };

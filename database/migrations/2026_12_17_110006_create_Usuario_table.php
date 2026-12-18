@@ -10,17 +10,17 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('users', function (Blueprint $table) {
+        Schema::create('Usuario', function (Blueprint $table) {
             $table->id();
-            $table->string("name", 100);
-            $table->string("surname", 100);
+            $table->string("nombre", 100);
+            $table->string("apellidos", 150);
             $table->string("email", 50)->unique();
             $table->string("password");
-            $table->string("phone_num", 9);
-            $table->enum("role", ["coordinacion", "voluntariado", "entidad"]);
+            $table->string("telefono", 9);
+            $table->enum("rol", ["coordinacion", "voluntariado", "entidad"]);
             //FK below only if role is entidad!
-            $table->foreignId("entity_id")->nullable(true)->constrained("entities")->cascadeOnDelete();
-            $table->boolean("active");
+            $table->foreignId("entidad_id")->nullable(true)->constrained("Entidad")->cascadeOnDelete();
+            $table->boolean("activo");
             $table->timestamps();
         });
 
@@ -31,6 +31,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
+        Schema::dropIfExists('Usuario');
     }
 };

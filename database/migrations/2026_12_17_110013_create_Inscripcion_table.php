@@ -10,11 +10,11 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('inscriptions', function (Blueprint $table) {
+        Schema::create('Inscripcion', function (Blueprint $table) {
             $table->id();
-            $table->foreignId("turn_id")->constrained("turns")->cascadeOnDelete();
-            $table->foreignId("user_id")->constrained("users")->cascadeOnDelete();
-            $table->enum("status", ["inscrito", "asistio", "ausente"]);
+            $table->foreignId("turno_id")->constrained("Turno")->cascadeOnDelete();
+            $table->foreignId("usuario_id")->constrained("Usuario")->cascadeOnDelete();
+            $table->enum("estado", ["inscrito", "asistio", "ausente"]);
             $table->timestamps();
         });
     }
@@ -24,6 +24,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('inscriptions');
+        Schema::dropIfExists('Inscripcion');
     }
 };

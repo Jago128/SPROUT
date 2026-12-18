@@ -10,12 +10,12 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('donators', function (Blueprint $table) {
+        Schema::create('Lote', function (Blueprint $table) {
             $table->id();
-            $table->string("name", 100);
-            $table->enum("type", ["particular", "comercio", "empresa", "institucion"]);
-            $table->string("email", 50);
-            $table->string("phone_num", 9);
+            $table->foreignId("entidad_id")->constrained("Entidad")->cascadeOnDelete();
+            $table->foreignId("usuario_id")->constrained("Usuario")->cascadeOnDelete();
+            $table->date("fecha_entrega");
+            $table->enum("estado", ["preparacion", "listo", "entregado", "cancelado"]);
             $table->timestamps();
         });
     }
@@ -25,6 +25,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('donators');
+        Schema::dropIfExists('Lote');
     }
 };

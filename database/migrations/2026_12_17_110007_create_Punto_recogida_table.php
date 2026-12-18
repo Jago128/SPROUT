@@ -10,15 +10,15 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('pickup_points', function (Blueprint $table) {
+        Schema::create('Punto_recogida', function (Blueprint $table) {
             $table->id();
-            $table->foreignId("campaign_id")->constrained("campaigns")->cascadeOnDelete();
-            $table->string("name", 150);
-            $table->string("address", 250);
+            $table->foreignId("campaign_id")->constrained("Campania")->cascadeOnDelete();
+            $table->string("nombre", 150);
+            $table->string("direccion", 250);
             //Coords
-            $table->decimal("latitude", 8, 2);
-            $table->decimal("length", 8, 2);
-            $table->string("timetable");
+            $table->decimal("latitud", 8, 2);
+            $table->decimal("longitud", 8, 2);
+            $table->string("horario");
             $table->timestamps();
         });
     }
@@ -28,6 +28,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('pickup_points');
+        Schema::dropIfExists('Punto_recogida');
     }
 };

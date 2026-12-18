@@ -10,13 +10,12 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('products', function (Blueprint $table) {
+        Schema::create('Linea_donacion', function (Blueprint $table) {
             $table->id();
-            $table->foreignId("category_id")->constrained("categories")->cascadeOnDelete();
-            $table->string("name", 100);
-            $table->enum("unit", ["kg", "l", "unit"]);
-            $table->boolean("perishable");
-            $table->decimal("minimum_stock", 8, 2);
+            $table->foreignId("donacion_id")->constrained("Donacion")->cascadeOnDelete();
+            $table->foreignId("producto_id")->constrained("Producto")->cascadeOnDelete();
+            $table->decimal("cantidad", 8, 2);
+            $table->date("fecha_caducidad")->nullable(true);
             $table->timestamps();
         });
     }
@@ -26,6 +25,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('products');
+        Schema::dropIfExists('Linea_donacion');
     }
 };

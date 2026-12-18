@@ -4,13 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Donator extends Model
+class Donador extends Model
 {
     protected $fillable = [
-        'name',
-        'type',
+        'nombre',
+        'tipo',
         'email',
-        'phone_num'
+        'telefono'
     ];
 
 }

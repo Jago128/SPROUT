@@ -10,15 +10,11 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('campaigns', function (Blueprint $table) {
+        Schema::create('Linea_lote', function (Blueprint $table) {
             $table->id();
-            $table->string("name", 150);
-            $table->text("description");
-            $table->date("start_date");
-            $table->date("end_date");
-            $table->decimal("objective_kg", 8, 2);
-            $table->string("image");
-            $table->boolean("published");
+            $table->foreignId("lote_id")->constrained("Lote")->cascadeOnDelete();
+            $table->foreignId("producto_id")->constrained("Producto")->cascadeOnDelete();
+            $table->decimal("cantidad", 8, 2);
             $table->timestamps();
         });
     }
@@ -28,6 +24,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('batch_campaigns');
+        Schema::dropIfExists('Linea_lote');
     }
 };

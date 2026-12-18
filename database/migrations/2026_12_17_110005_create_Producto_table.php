@@ -10,11 +10,13 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('batch_lines', function (Blueprint $table) {
+        Schema::create('Producto', function (Blueprint $table) {
             $table->id();
-            $table->foreignId("batch_id")->constrained("batches")->cascadeOnDelete();
-            $table->foreignId("product_id")->constrained("products")->cascadeOnDelete();
-            $table->decimal("quantity", 8, 2);
+            $table->foreignId("categoria_id")->constrained("Categoria")->cascadeOnDelete();
+            $table->string("nombre", 100);
+            $table->enum("unidad", ["kg", "l", "unit"]);
+            $table->boolean("perecedero");
+            $table->decimal("stock_minimo", 8, 2);
             $table->timestamps();
         });
     }
@@ -24,6 +26,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('batch_lines');
+        Schema::dropIfExists('Producto');
     }
 };
